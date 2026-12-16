@@ -228,12 +228,14 @@ Rules:
     
     
     items = digest.get("items", [])
+
     if len(items) > 5:
         logger.warning(
             "Qwen generated %d items. Keeping the first 5.",
             len(items)
         )
-        digest["items"] = items[:5]
+        items = items[:5]
+        digest["items"] = items
 
     elif len(items) < 5:
         raise RuntimeError(
@@ -298,6 +300,7 @@ def run_agent():
     local_now = datetime.now(ZoneInfo(TIMEZONE_NAME))
     digest["date"] = local_now.strftime("%Y-%m-%d")
 
+    
     report = render_markdown(digest)
     output_file = OUTPUT_DIR / f"digest-{local_now:%Y-%m-%d}.md"
     output_file.write_text(report, encoding="utf-8")
